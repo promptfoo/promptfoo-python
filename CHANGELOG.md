@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1](https://github.com/promptfoo/promptfoo-python/compare/promptfoo-v0.2.0...promptfoo-v0.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** require certifi 2026.10.19 or later for pip installs ([#65](https://github.com/promptfoo/promptfoo-python/issues/65)) ([5c1d2b8](https://github.com/promptfoo/promptfoo-python/commit/5c1d2b85da39a8336f10b1dfc7fc506fbcabc6d7))
+
 ## [0.2.0](https://github.com/promptfoo/promptfoo-python/compare/promptfoo-v0.1.4...promptfoo-v0.2.0) (2026-09-18)
 
 
