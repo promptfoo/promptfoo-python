@@ -8,7 +8,7 @@ This document provides comprehensive guidance for AI agents and developers worki
 
 - **Primary Purpose**: Enable pip-based installation of promptfoo for Python-centric environments
 - **Implementation**: Thin wrapper that delegates to the official TypeScript promptfoo package
-- **Requirements**: Python 3.10+ and Node.js 22.22.0 or newer (Node.js 24 LTS recommended)
+- **Requirements**: Python 3.10+ and a [Node.js version compatible with the selected CLI](README.md#requirements)
 
 ### How It Works
 
@@ -143,7 +143,7 @@ Runs on every PR and push to main:
 - **Smoke Tests**: Integration tests against real CLI (`uv run pytest tests/smoke/`)
 - **Build**: Package build validation
 
-Tests run on multiple Python versions (3.10, 3.14) and OSes (Ubuntu, Windows), with Node.js 22.22.0 and 24.
+Tests run on multiple Python versions (3.10, 3.14) and OSes (Ubuntu, Windows), with Node.js 22.22.2 and 24.
 
 ### Release Workflow (`.github/workflows/release-please.yml`)
 
@@ -275,7 +275,7 @@ tests/
 CI tests across:
 - **Operating Systems**: Ubuntu, Windows (macOS temporarily excluded due to runner constraints)
 - **Python Versions**: 3.10 (min), 3.14 (max)
-- **Node.js Versions**: 22.22.0 (minimum) and 24 (LTS)
+- **Node.js Versions**: 22.22.2 and 24
 - **Scenarios**: Global promptfoo install vs. npx fallback
 
 ### Running Tests

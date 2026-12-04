@@ -12,7 +12,7 @@
 
 > **📦 About this Python package**
 >
-> This is a lightweight wrapper that installs promptfoo via `pip`. It requires **Node.js 22.22.0 or newer** and executes `npx promptfoo@latest` under the hood.
+> This lightweight Python wrapper runs a global promptfoo CLI if available and otherwise uses `npx promptfoo@latest` by default. Install a supported [Node.js version](#requirements).
 >
 > **💡 If you have Node.js installed**, we recommend using `npx promptfoo@latest` directly for better performance:
 >
@@ -48,7 +48,9 @@
 ### Requirements
 
 - **Python 3.10+** (for this wrapper)
-- **Node.js 22.22.0 or newer** (required to run promptfoo; Node.js 24 LTS is recommended)
+- **Node.js** compatible with the npm CLI. Promptfoo 0.127.0 supports **22.22.2+ on 22.x**, **24.15.0+ on 24.x**, or **26+**.
+
+The wrapper checks for Node.js 22.22.0 or newer. A global CLI installation or a version selected with `PROMPTFOO_VERSION` for the npx fallback can have different requirements. Run `npm view promptfoo@latest engines.node` to check the latest release.
 
 ### Install from PyPI
 
@@ -176,7 +178,7 @@ promptfoo eval
 
 ### "ERROR: promptfoo requires Node.js"
 
-The wrapper needs Node.js 22.22.0 or newer to run. Install a supported version, then verify it with `node --version`:
+Install a [Node.js version supported by the CLI](#requirements) and verify it with `node --version`.
 
 - **macOS**: `brew install node`
 - **Ubuntu/Debian**: Use [NodeSource](https://github.com/nodesource/distributions) or [nvm](https://github.com/nvm-sh/nvm); some distribution repositories still offer older versions
