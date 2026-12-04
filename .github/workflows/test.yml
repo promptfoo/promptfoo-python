@@ -221,7 +221,7 @@ jobs:
         python-version: ["3.10", "3.14"]
         include:
           - python-version: "3.10"
-            node-version: "22.22.0"
+            node-version: "22.22.2"
           - python-version: "3.14"
             node-version: "24"
     steps:
@@ -292,7 +292,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         # Use middle-version Python for this test
         python-version: ["3.12"]
-        node-version: ["22.22.0", "24"]
+        node-version: ["22.22.2", "24"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

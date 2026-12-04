@@ -86,7 +86,7 @@ The `echo` provider is perfect for smoke tests because:
 ## Notes
 
 - Smoke tests run slower than unit tests (they spawn subprocesses)
-- They require Node.js 22.22.0 or newer and either a global promptfoo installation or network access for the first npx run
+- They require a [Node.js version supported by the CLI](../../README.md#requirements) and either a global promptfoo installation or network access for the first npx run
 - Settings and output use pytest temporary directories; telemetry and update checks are disabled
 - They test the integration between Python and Node.js
 - They should be kept focused on critical functionality

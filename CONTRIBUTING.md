@@ -16,7 +16,7 @@ This repository is only the thin Python shim that lets people install promptfoo 
 
 ### Setup
 
-Requires Python 3.10+, Node.js 22.22.0 or newer (Node.js 24 LTS recommended), and [uv](https://github.com/astral-sh/uv).
+Requires Python 3.10+, a [Node.js version supported by the CLI](README.md#requirements), and [uv](https://github.com/astral-sh/uv).
 
 ```bash
 git clone https://github.com/promptfoo/promptfoo-python.git
