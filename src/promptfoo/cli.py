@@ -171,8 +171,8 @@ def _requires_shell(executable: str) -> bool:
 def _run_command(cmd: list[str], env: dict[str, str] | None = None) -> subprocess.CompletedProcess[bytes]:
     """Execute a command, handling shell requirements on Windows."""
     if _requires_shell(cmd[0]):
-        return subprocess.run(subprocess.list2cmdline(cmd), shell=True, env=env)
-    return subprocess.run(cmd, env=env)
+        return subprocess.run(subprocess.list2cmdline(cmd), shell=True, env=env, check=False)
+    return subprocess.run(cmd, env=env, check=False)
 
 
 def _normalize_exit_code(returncode: int) -> int:
