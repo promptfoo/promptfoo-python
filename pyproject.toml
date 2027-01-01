@@ -58,7 +58,6 @@ exclude = [
     "/.python-version",
     "/.release-please-manifest.json",
     "/release-please-config.json",
-    "/renovate.json",
     "/uv.lock",
     "/tests",
     "/CHANGELOG.md",
