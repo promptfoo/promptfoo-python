@@ -32,7 +32,7 @@ jobs:
       tag_name: ${{ inputs.tag || steps.release.outputs.tag_name }}
     steps:
       # Only run the bot on push events; skip it for manual re-publish triggers.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
         id: release
         if: github.event_name == 'push'
         with:
@@ -78,7 +78,7 @@ jobs:
           test -f pyproject.toml
           test -f "$RUNNER_TEMP/requirements-twine.txt"
 
-      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.12.17"
           enable-cache: auto
@@ -163,7 +163,7 @@ jobs:
       contents: read
     steps:
       - name: Start the same release action without creating releases or pull requests
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
         with:
           skip-github-release: true
           skip-github-pull-request: true
