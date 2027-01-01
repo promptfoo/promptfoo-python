@@ -11,6 +11,7 @@ import platform
 import sys
 import threading
 import uuid
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -66,7 +67,7 @@ def _read_global_config() -> dict[str, Any]:
             with open(config_file) as f:
                 config = yaml.safe_load(f)
                 return config if isinstance(config, dict) else {}
-        except Exception:
+        except (OSError, ValueError, yaml.YAMLError):
             return {}
     return {}
 
@@ -76,11 +77,8 @@ def _write_global_config(config: dict[str, Any]) -> None:
     config_dir = _get_config_dir()
     config_dir.mkdir(parents=True, exist_ok=True)
     config_file = config_dir / "promptfoo.yaml"
-    try:
-        with open(config_file, "w") as f:
-            yaml.dump(config, f, default_flow_style=False)
-    except Exception:
-        pass  # Silently fail - telemetry should never break the CLI
+    with suppress(OSError, ValueError, yaml.YAMLError), open(config_file, "w") as f:
+        yaml.dump(config, f, default_flow_style=False)
 
 
 def _get_user_id(config: dict[str, Any] | None = None) -> str:
@@ -129,7 +127,8 @@ class _Telemetry:
         if self._disabled:
             return
 
-        try:
+        # Telemetry is best effort. SDK failures must never interrupt the CLI.
+        with suppress(Exception):
             config = _read_global_config()
             self._user_id = _get_user_id(config)
             self._email = _get_user_email(config)
@@ -137,8 +136,6 @@ class _Telemetry:
                 project_api_key=_POSTHOG_KEY,
                 host=_POSTHOG_HOST,
             )
-        except Exception:
-            self._client = None  # Silently fail
 
     def record(self, event_name: str, properties: dict[str, Any] | None = None) -> None:
         """Record a telemetry event."""
@@ -150,7 +147,7 @@ class _Telemetry:
         if not self._client or not self._user_id:
             return
 
-        try:
+        with suppress(Exception):
             enriched_properties: dict[str, Any] = {
                 **(properties or {}),
                 "packageVersion": __version__,
@@ -169,19 +166,15 @@ class _Telemetry:
                 distinct_id=self._user_id,
                 properties=enriched_properties,
             )
-        except Exception:
-            pass  # Silently fail - telemetry should never break the CLI
 
     def shutdown(self) -> None:
         """Shutdown the telemetry client and flush any pending events."""
-        if self._client:
-            try:
-                self._client.flush()
-                self._client.shutdown()
-            except Exception:
-                pass  # Silently fail
-            finally:
-                self._client = None
+        client = self._client
+        self._client = None
+        if client:
+            with suppress(Exception):
+                client.flush()
+                client.shutdown()
 
 
 # Global singleton instance

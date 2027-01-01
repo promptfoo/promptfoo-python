@@ -19,15 +19,19 @@ _APT_ARCHITECTURES = (
 _SERVERLESS = {
     "google": (
         "Google Cloud Functions / Cloud Run",
-        "Functions deployed from source, including first-generation functions, must move to a Cloud Run service "
-        "to deploy a custom image.",
+        (
+            "Functions deployed from source, including first-generation functions, must move to a Cloud Run service "
+            "to deploy a custom image."
+        ),
         "https://docs.cloud.google.com/run/docs/building/containers",
     ),
     "azure": (
         "Azure Functions",
-        "Consumption and Flex Consumption do not accept custom images. Move to Azure Container Apps "
-        "or a Linux Premium/Dedicated plan. Select that hosting environment in the documentation. "
-        "On Kubernetes, keep the Azure Functions base image and add Node.",
+        (
+            "Consumption and Flex Consumption do not accept custom images. Move to Azure Container Apps "
+            "or a Linux Premium/Dedicated plan. Select that hosting environment in the documentation. "
+            "On Kubernetes, keep the Azure Functions base image and add Node."
+        ),
         "https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-custom-container",
     ),
 }
@@ -47,8 +51,10 @@ def _container_instructions(env: Environment) -> list[str]:
     )
     if env.linux_distro == "debian" and debian_release:
         return [
-            f"CONTAINER: add Node.js 24 to your existing Debian {debian_release.title()} Python image; "
-            "this example uses Python 3.12.",
+            (
+                f"CONTAINER: add Node.js 24 to your existing Debian {debian_release.title()} Python image; "
+                "this example uses Python 3.12."
+            ),
             "Keep FROM set to your existing image, platform, and Python environment:",
             "Run these build steps as root; restore your original USER afterward if needed.",
             _APT_ARCHITECTURES,
@@ -56,12 +62,16 @@ def _container_instructions(env: Environment) -> list[str]:
             _APT_NODE_24,
             '   ENV PATH="${PATH}:/usr/local/bin"',
             "The default npm global prefix is /usr; the Python image installs scripts in /usr/local/bin.",
-            "Keep an existing writable npm prefix only if its bin is separate from Python's scripts directory. "
-            "If its bin is missing from PATH, add it before /usr/bin "
-            "and after your Python scripts (for example /opt/venv/bin or /usr/local/bin).",
-            "If an inherited NPM_CONFIG_PREFIX points to an unwritable directory, change it in the Dockerfile "
-            "(for example `ENV NPM_CONFIG_PREFIX=/home/app/.npm-global`). Without that override, a non-root user "
-            "can run `npm config set prefix ~/.npm-global`. Add the writable bin to PATH in either case.",
+            (
+                "Keep an existing writable npm prefix only if its bin is separate from Python's scripts directory. "
+                "If its bin is missing from PATH, add it before /usr/bin "
+                "and after your Python scripts (for example /opt/venv/bin or /usr/local/bin)."
+            ),
+            (
+                "If an inherited NPM_CONFIG_PREFIX points to an unwritable directory, change it in the Dockerfile "
+                "(for example `ENV NPM_CONFIG_PREFIX=/home/app/.npm-global`). Without that override, a non-root user "
+                "can run `npm config set prefix ~/.npm-global`. Add the writable bin to PATH in either case."
+            ),
             _NODESOURCE,
         ]
     if env.linux_distro == "ubuntu":
@@ -74,10 +84,14 @@ def _container_instructions(env: Environment) -> list[str]:
     if env.linux_distro == "amzn" and env.linux_distro_version == "2023":
         return [
             "AMAZON LINUX 2023 CONTAINER: keep your existing FROM and install Node.js 24 as root:",
-            "   RUN dnf --releasever=latest install -y nodejs24 nodejs24-npm "
-            "&& /usr/sbin/alternatives --set node /usr/bin/node-24 && dnf clean all",
-            "Node 24 requires repository release 2023.9.20251110 or newer; replace latest with your approved recent "
-            "snapshot, or update an older base image before installing.",
+            (
+                "   RUN dnf --releasever=latest install -y nodejs24 nodejs24-npm "
+                "&& /usr/sbin/alternatives --set node /usr/bin/node-24 && dnf clean all"
+            ),
+            (
+                "Node 24 requires repository release 2023.9.20251110 or newer; replace latest with your approved "
+                "recent snapshot, or update an older base image before installing."
+            ),
             "   https://docs.aws.amazon.com/linux/al2023/ug/nodejs.html",
             "   https://docs.aws.amazon.com/linux/al2023/ug/managing-repos-os-updates.html",
         ]
@@ -109,8 +123,10 @@ def _linux_instructions(env: Environment) -> list[str]:
             "   sudo /usr/sbin/alternatives --set node /usr/bin/node-24",
             "   node --version",
             "   https://docs.aws.amazon.com/linux/al2023/ug/nodejs.html",
-            "If your pinned repository is older than 2023.9.20251110, update the base/repository or install from a "
-            "newer approved snapshot: sudo dnf --releasever=latest install -y nodejs24 nodejs24-npm",
+            (
+                "If your pinned repository is older than 2023.9.20251110, update the base/repository or install from a "
+                "newer approved snapshot: sudo dnf --releasever=latest install -y nodejs24 nodejs24-npm"
+            ),
             f"   Without sudo, install nvm: {_NVM}",
             "   Then run: nvm install 24",
         ]
@@ -146,8 +162,10 @@ def get_installation_instructions(env: Environment) -> str:
             "An existing ZIP function can keep its configuration: attach a layer with Node, npm and npx in /opt/bin.",
             "Include npm's supporting files and target the function's Amazon Linux version and CPU architecture.",
             "   https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html",
-            "If you choose a container image instead, create a new image-based function "
-            "and install Node at build time.",
+            (
+                "If you choose a container image instead, create a new image-based function "
+                "and install Node at build time."
+            ),
             "   https://docs.aws.amazon.com/lambda/latest/dg/images-create.html",
         ]
         if env.linux_distro == "amzn" and env.linux_distro_version == "2":
