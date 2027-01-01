@@ -324,8 +324,7 @@ The smoke tests allow up to five minutes for the initial `npx` download and use 
 
 ### 2. Dependency Management
 
-- Dependencies are minimal (only dev dependencies)
-- Regular updates via Renovate bot
+- Review runtime and development dependency updates from Dependabot
 - Pin Python and Node.js versions in CI
 
 ### 3. Supply Chain Security
@@ -393,7 +392,7 @@ gh pr create --title "fix: correct wrapper shim detection on Windows venv" --bod
 
 ### Updating Dependencies
 
-Dependencies are managed by Renovate bot, which automatically creates PRs for updates.
+Dependabot checks the uv project and Twine publishing requirements weekly and GitHub Actions monthly. Review `pyproject.toml` and `uv.lock` together. See [the update configuration](.github/dependabot.yml).
 
 To manually update:
 
