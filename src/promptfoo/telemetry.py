@@ -173,8 +173,8 @@ class _Telemetry:
         self._client = None
         if client:
             with suppress(Exception):
-                client.flush()  # type: ignore[no-untyped-call]
-                client.shutdown()  # type: ignore[no-untyped-call]
+                client.flush()
+                client.shutdown()
 
 
 # Global singleton instance
